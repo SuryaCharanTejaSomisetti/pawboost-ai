@@ -1,0 +1,135 @@
+{
+  "model_name": "pawboost_pawpularity_ridge_parity",
+  "version": "1.0.0",
+  "data_source": "synthetic_pawpularity_parity_fallback",
+  "n_train": 2880,
+  "n_val": 720,
+  "target_mean": 42.0406,
+  "target_std": 15.6034,
+  "features": [
+    "brightness_mean",
+    "brightness_std",
+    "sharpness_norm",
+    "saturation_mean",
+    "edge_density",
+    "center_contrast_ratio",
+    "warmth_balance",
+    "aspect_ratio_clamped",
+    "resolution_mp",
+    "center_bright_diff",
+    "exposure_clip_frac",
+    "is_dog",
+    "is_closeup",
+    "is_square_friendly"
+  ],
+  "ideal_ranges": {
+    "brightness_mean": [
+      0.42,
+      0.72
+    ],
+    "brightness_std": [
+      0.18,
+      0.34
+    ],
+    "sharpness_norm": [
+      1.8,
+      4.8
+    ],
+    "saturation_mean": [
+      0.24,
+      0.58
+    ],
+    "edge_density": [
+      0.12,
+      0.42
+    ],
+    "center_contrast_ratio": [
+      1.05,
+      2.4
+    ],
+    "warmth_balance": [
+      -0.04,
+      0.14
+    ],
+    "aspect_ratio_clamped": [
+      0.75,
+      1.35
+    ],
+    "resolution_mp": [
+      0.45,
+      3.0
+    ],
+    "center_bright_diff": [
+      -0.05,
+      0.2
+    ],
+    "exposure_clip_frac": [
+      0.0,
+      0.06
+    ]
+  },
+  "scaler_mean": [
+    0.506642,
+    0.217596,
+    2.687629,
+    0.315938,
+    0.201322,
+    1.315917,
+    0.031073,
+    1.057784,
+    1.052208,
+    0.040043,
+    0.040132,
+    0.527083,
+    0.470833,
+    0.656597
+  ],
+  "scaler_scale": [
+    0.15857,
+    0.068118,
+    1.039407,
+    0.136124,
+    0.087772,
+    0.506543,
+    0.101275,
+    0.310179,
+    0.531588,
+    0.116654,
+    0.040032,
+    0.499266,
+    0.499149,
+    0.474845
+  ],
+  "coef": [
+    1.827081,
+    0.70952,
+    3.618979,
+    1.592589,
+    0.701881,
+    1.945455,
+    0.483676,
+    0.021955,
+    1.613753,
+    0.604475,
+    -1.678639,
+    1.237048,
+    2.723324,
+    1.919651
+  ],
+  "intercept": 42.125703,
+  "metrics": {
+    "dummy_mean": {
+      "rmse": 15.0948,
+      "mae": 12.0796
+    },
+    "ridge_exported": {
+      "rmse": 13.6371,
+      "mae": 10.8808
+    },
+    "gbdt_benchmark": {
+      "rmse": 13.884,
+      "mae": 11.0264
+    },
+    "note_mobilenet_benchmark": "When run on Kaggle GPU with torchvision MobileNetV2 embeddings + Ridge head, expect ~0.5\u20131.2 RMSE improvement over pure Canvas parity descriptors at the cost of ~14MB embedding weights. We deploy the ~5KB Ridge parity model + lazy client-side MobileNetV2 strictly as a pet/non-pet gate."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "bundle": "pawboost-ai-models",
+  "version": "1.0.0",
+  "exported_at_utc": "2026-12-23T05:52:46.324448+00:00",
+  "inference_runtime": "browser_pure_ts_json_plus_lazy_tfjs_mobilenet",
+  "zero_scraping": true,
+  "artifacts": {
+    "adoption_model": {
+      "file": "adoption_model.json",
+      "bytes": 2662,
+      "sha256": "831c28c2c634ef14",
+      "data_source": "synthetic_petfinder_schema_fallback",
+      "val_roc_auc": 0.7384,
+      "baseline_roc_auc": 0.5
+    },
+    "pawpularity_model": {
+      "file": "pawpularity_model.json",
+      "bytes": 2437,
+      "sha256": "49c60c3ccfecec54",
+      "data_source": "synthetic_pawpularity_parity_fallback",
+      "val_rmse": 13.6371,
+      "baseline_rmse": 15.0948
+    }
+  }
+}
